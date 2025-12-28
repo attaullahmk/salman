@@ -1,0 +1,204 @@
+ 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    @apply bg-white dark:bg-slate-900 text-[#414545] dark:text-slate-200 transition-colors duration-200;
+  }
+}
+
+/* Critical CSS for above-the-fold content */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.3;
+  }
+}
+
+/* Table styles */
+.publications-table,
+.collaborators-table {
+  @apply w-full border-collapse border-spacing-0;
+}
+
+.publications-table thead th,
+.collaborators-table thead th {
+  @apply bg-gray-50 dark:bg-slate-800 text-[#414545] dark:text-slate-200 font-semibold px-4 py-3 text-left border-b-2 border-gray-200 dark:border-slate-700 sticky top-0 z-10;
+}
+
+.publications-table tbody tr,
+.collaborators-table tbody tr {
+  @apply transition-colors duration-200;
+}
+
+.publications-table tbody tr:hover,
+.collaborators-table tbody tr:hover {
+  @apply bg-gray-50 dark:bg-slate-800/50;
+}
+
+.publications-table td,
+.collaborators-table td {
+  @apply px-4 py-3 border-b border-gray-200 dark:border-slate-700 align-top;
+}
+
+/* Journal badges */
+.journal-badge {
+  @apply inline-block px-2 py-1 rounded text-xs font-medium;
+}
+
+.journal-badge.q1 {
+  @apply bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100;
+}
+
+.journal-badge.nature {
+  @apply bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100;
+}
+
+.journal-badge.conference {
+  @apply bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100;
+}
+
+.journal-badge.book {
+  @apply bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-100;
+}
+
+/* Neural network background */
+.neural-node {
+  @apply absolute rounded-full bg-pink-500/15 shadow-[0_0_8px_rgba(168,0,128,0.2)];
+  animation: nodePulse 6s infinite ease-in-out;
+}
+
+.neural-connection {
+  @apply absolute bg-gradient-to-r from-pink-500/10 to-transparent;
+  transform-origin: 0 0;
+  opacity: 0.3;
+}
+
+/* Publication card */
+.publication-card {
+  @apply transition-all duration-200 cursor-pointer;
+}
+
+.publication-card:hover {
+  @apply -translate-y-1;
+  box-shadow: 0 10px 25px -5px rgba(168, 0, 80, 0.1);
+}
+
+/* Collaborator card */
+.collaborator-card {
+  @apply transition-all duration-300 border border-gray-200 dark:border-slate-700 h-full;
+}
+
+.collaborator-card:hover {
+  @apply -translate-y-1;
+  box-shadow: 0 20px 25px -5px rgba(168, 0, 80, 0.1), 0 10px 10px -5px rgba(168, 0, 80, 0.04);
+}
+
+/* Social Media Button Styles */
+.social-btn {
+  @apply relative transition-all duration-300 shadow-md;
+}
+
+.social-btn:hover {
+  @apply shadow-lg;
+}
+
+.social-btn::after {
+  content: '';
+  @apply absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-current transition-all duration-300 rounded-sm;
+}
+
+.social-btn:hover::after {
+  @apply w-2/3;
+}
+
+.social-btn:hover i {
+  @apply scale-110;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  @apply w-1.5 h-1.5;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300/30 dark:bg-slate-600/30 rounded transition-colors duration-300;
+}
+
+:hover::-webkit-scrollbar-thumb {
+  @apply bg-gray-300/50 dark:bg-slate-600/50;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.1) transparent;
+}
+
+
+
+/* Add these styles to your existing globals.css */
+
+@keyframes nodePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.3;
+  }
+}
+
+.neural-node {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(168, 0, 80, 0.15);
+  box-shadow: 0 0 8px rgba(168, 0, 80, 0.2);
+  animation: nodePulse 6s infinite ease-in-out;
+}
+
+.neural-connection {
+  position: absolute;
+  background: linear-gradient(to right, rgba(168, 0, 80, 0.1), transparent);
+  transform-origin: 0 0;
+  opacity: 0.3;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .neural-node {
+    animation: none !important;
+  }
+}
